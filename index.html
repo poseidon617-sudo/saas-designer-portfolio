@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林叙 · SaaS 产品视觉设计师</title>
+  <meta name="description" content="专注于 B 端 SaaS 界面设计、PLG 产品增长视觉、后台系统、数据仪表盘与企业级交互设计。">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // ===== Tailwind 自定义配置：莫兰迪色系 =====
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            // 浅色模式
+            morandi: {
+              50: '#F7F5F2',
+              100: '#EDEAE4',
+              200: '#DDD8D0',
+              300: '#C7BFB4',
+              400: '#A89B8E',
+              500: '#8A7E72',
+              600: '#736B62',
+              700: '#5C5650',
+              800: '#45413D',
+              900: '#2E2B29',
+            },
+            // 深色模式背景
+            darkbg: {
+              50: '#E8E6E3',
+              100: '#D1CEC9',
+              200: '#A39E97',
+              300: '#756F68',
+              400: '#57524D',
+              500: '#3A3633',
+              600: '#2A2725',
+              700: '#1F1D1B',
+              800: '#171514',
+              900: '#100F0E',
+            },
+            accent: {
+              light: '#8B9DAF',
+              DEFAULT: '#6B7B8C',
+              dark: '#4A5A6B',
+            },
+            warm: {
+              light: '#A8968A',
+              DEFAULT: '#8B7E74',
+              dark: '#6B5E54',
+            },
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- 自定义基础样式 -->
+  <style>
+    html { font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+    body { transition: background-color 0.3s ease, color 0.3s ease; }
+
+    /* 滚动条美化 */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #C7BFB4; border-radius: 3px; }
+    .dark ::-webkit-scrollbar-thumb { background: #57524D; }
+
+    /* 导航栏激活状态 */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: currentColor; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* 作品卡片 hover 效果 */
+    .portfolio-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .portfolio-card:hover { transform: translateY(-4px); }
+
+    /* 灯箱 */
+    .lightbox { transition: opacity 0.3s ease; }
+    .lightbox-image { transition: transform 0.3s ease; }
+    .lightbox.active .lightbox-image { animation: zoomIn 0.3s ease; }
+    @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* 移动端菜单 */
+    .mobile-menu { transition: max-height 0.3s ease, opacity 0.3s ease; }
+
+    /* 滚动渐入 */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* 莫兰迪渐变背景 */
+    .morandi-gradient {
+      background: linear-gradient(135deg, #F7F5F2 0%, #EDEAE4 50%, #E5E0DA 100%);
+    }
+    .dark .morandi-gradient {
+      background: linear-gradient(135deg, #1F1D1B 0%, #2A2725 50%, #3A3633 100%);
+    }
+
+    /* 噪点纹理 */
+    .noise-bg::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.03; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 表单输入聚焦 */
+    .form-input:focus { border-color: #6B7B8C; box-shadow: 0 0 0 3px rgba(107,123,140,0.15); }
+    .dark .form-input:focus { border-color: #8B9DAF; box-shadow: 0 0 0 3px rgba(139,157,175,0.15); }
+  </style>
+
+  <!-- 主题初始化脚本（内联，避免闪烁） -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+
+<!-- ================================================================
+     BODY 开始
+     ================================================================ -->
+<body class="bg-morandi-50 text-morandi-900 dark:bg-darkbg-800 dark:text-darkbg-50 antialiased">
+
+  <!-- ============================================================
+       导航栏 NAVBAR
+       ============================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-morandi-50/80 dark:bg-darkbg-800/80 backdrop-blur-md border-b border-morandi-100 dark:border-darkbg-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-sm transition-transform group-hover:scale-105">
+            林
+          </div>
+          <span class="font-semibold text-lg tracking-tight">林叙</span>
+          <span class="hidden sm:inline text-xs text-morandi-400 dark:text-darkbg-200 ml-1">| SaaS 设计师</span>
+        </a>
+
+        <!-- 桌面端导航 -->
+        <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-morandi-600 dark:text-darkbg-100">
+          <a href="#hero" class="nav-link" data-nav="hero">首页</a>
+          <a href="#about" class="nav-link" data-nav="about">关于我</a>
+          <a href="#portfolio" class="nav-link" data-nav="portfolio">作品集</a>
+          <a href="#services" class="nav-link" data-nav="services">服务项目</a>
+          <a href="#testimonials" class="nav-link" data-nav="testimonials">客户评价</a>
+          <a href="#blog" class="nav-link" data-nav="blog">博客</a>
+          <a href="#contact" class="nav-link" data-nav="contact">咨询联系</a>
+        </div>
+
+        <!-- 右侧操作区 -->
+        <div class="flex items-center gap-3">
+          <!-- 暗色/浅色切换按钮 -->
+          <button id="theme-toggle" class="p-2 rounded-lg hover:bg-morandi-100 dark:hover:bg-darkbg-600 transition-colors" aria-label="切换主题">
+            <!-- 太阳图标（暗色模式时显示） -->
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- 月亮图标（浅色模式时显示） -->
+            <svg class="w-5 h-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <!-- CTA 按钮 -->
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-dark transition-colors">
+            预约咨询
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+
+          <!-- 移动端菜单按钮 -->
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-morandi-100 dark:hover:bg-darkbg-600 transition-colors" aria-label="菜单">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 移动端下拉菜单 -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden overflow-hidden max-h-0 opacity-0">
+        <div class="py-3 space-y-1 border-t border-morandi-100 dark:border-darkbg-600">
+          <a href="#hero" class="block px-3 py-2.5 rounded-lg text-morandi-600 dark:text-darkbg-100 hover:bg-morandi-100 dark:hover:bg-darkbg-600 text-sm font-medium">首页</a>
+          <a href="#about" class="block px-3 py-2.5 rounded-lg text-morandi-600 dark:text-darkbg-100 hover:bg-morandi-100 dark:hover:bg-darkbg-600 text-sm font-medium">关于我</a>
+          <a href="#portfolio" class="block px-3 py-2.5 rounded-lg text-morandi-600 dark:text-darkbg-100 hover:bg-morandi-100 dark:hover:bg-darkbg-600 text-sm font-medium">作品集</a>
+          <a href="#services" class="block px-3 py-2.5 rounded-lg text-morandi-600 dark:text-darkbg-100 hover:bg-morandi-100 dark:hover:bg-darkbg-600 text-sm font-medium">服务项目</a>
+          <a href="#testimonials" class="block px-3 py-2.5 rounded-lg text-morandi-600 dark:text-darkbg-100 hover:bg-morandi-100 dark:hover:bg-darkbg-600 text-sm font-medium">客户评价</a>
+          <a href="#blog" class="block px-3 py-2.5 rounded-lg text-morandi-600 dark:text-darkbg-100 hover:bg-morandi-100 dark:hover:bg-darkbg-600 text-sm font-medium">博客</a>
+          <a href="#contact" class="block px-3 py-2.5 rounded-lg bg-accent text-white text-sm font-medium">预约咨询</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       首页 HERO
+       ============================================================ -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-16 morandi-gradient noise-bg overflow-hidden">
+    <!-- 装饰性几何图形 -->
+    <div class="absolute top-20 right-10 w-72 h-72 rounded-full bg-accent/5 blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 rounded-full bg-warm/5 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- 左侧文字 -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+            正在接洽 2026 Q3 项目排期
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+            以设计驱动<br>
+            <span class="text-accent">SaaS 产品增长</span>
+          </h1>
+
+          <p class="text-lg text-morandi-500 dark:text-darkbg-200 max-w-xl leading-relaxed">
+            我是林叙，专注 B 端 SaaS 界面设计 8 年。从后台系统到数据仪表盘，从 PLG 增长落地页到移动端 SaaS，
+            用克制而精准的视觉语言，帮企业客户将复杂功能转化为直觉体验。
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#portfolio" class="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white font-medium rounded-xl hover:bg-accent-dark transition-colors">
+              查看作品集
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 border border-morandi-300 dark:border-darkbg-400 text-morandi-700 dark:text-darkbg-100 font-medium rounded-xl hover:bg-morandi-100 dark:hover:bg-darkbg-600 transition-colors">
+              预约设计咨询
+            </a>
+          </div>
+
+          <!-- 数据指标 -->
+          <div class="flex flex-wrap gap-8 pt-8">
+            <div>
+              <div class="text-3xl font-bold text-accent">8<span class="text-lg">年</span></div>
+              <div class="text-sm text-morandi-400 dark:text-darkbg-300 mt-1">SaaS 设计经验</div>
+            </div>
+            <div class="border-l border-morandi-200 dark:border-darkbg-500 pl-8">
+              <div class="text-3xl font-bold text-accent">60<span class="text-lg">+</span></div>
+              <div class="text-sm text-morandi-400 dark:text-darkbg-300 mt-1">交付项目</div>
+            </div>
+            <div class="border-l border-morandi-200 dark:border-darkbg-500 pl-8">
+              <div class="text-3xl font-bold text-accent">25<span class="text-lg">+</span></div>
+              <div class="text-sm text-morandi-400 dark:text-darkbg-300 mt-1">合作企业</div>
+            </div>
+            <div class="border-l border-morandi-200 dark:border-darkbg-500 pl-8">
+              <div class="text-3xl font-bold text-accent">98<span class="text-lg">%</span></div>
+              <div class="text-sm text-morandi-400 dark:text-darkbg-300 mt-1">客户复购率</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧视觉展示 -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative aspect-square max-w-md mx-auto">
+            <!-- 主展示卡片 -->
+            <div class="absolute inset-0 rounded-2xl bg-white dark:bg-darkbg-700 shadow-2xl border border-morandi-100 dark:border-darkbg-500 p-6 rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="w-3 h-3 rounded-full bg-morandi-200"></div>
+                <div class="w-3 h-3 rounded-full bg-morandi-200"></div>
+                <div class="w-3 h-3 rounded-full bg-morandi-200"></div>
+                <span class="ml-auto text-xs text-morandi-400">Dashboard Preview</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex gap-3">
+                  <div class="flex-1 h-20 rounded-lg bg-accent/10 flex items-center justify-center">
+                    <div class="text-center">
+                      <div class="text-2xl font-bold text-accent">12.4K</div>
+                      <div class="text-xs text-morandi-400">月活用户</div>
+                    </div>
+                  </div>
+                  <div class="flex-1 h-20 rounded-lg bg-warm/10 flex items-center justify-center">
+                    <div class="text-center">
+                      <div class="text-2xl font-bold text-warm">+34%</div>
+                      <div class="text-xs text-morandi-400">环比增长</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 模拟图表 -->
+                <div class="h-28 rounded-lg bg-morandi-50 dark:bg-darkbg-600 p-3 flex items-end gap-1.5">
+                  <div class="flex-1 bg-accent/30 rounded-t" style="height: 40%"></div>
+                  <div class="flex-1 bg-accent/40 rounded-t" style="height: 60%"></div>
+                  <div class="flex-1 bg-accent/50 rounded-t" style="height: 45%"></div>
+                  <div class="flex-1 bg-accent/60 rounded-t" style="height: 75%"></div>
+                  <div class="flex-1 bg-accent/70 rounded-t" style="height: 55%"></div>
+                  <div class="flex-1 bg-accent rounded-t" style="height: 90%"></div>
+                  <div class="flex-1 bg-accent/80 rounded-t" style="height: 70%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="h-8 rounded bg-morandi-100 dark:bg-darkbg-500"></div>
+                  <div class="h-8 rounded bg-morandi-100 dark:bg-darkbg-500"></div>
+                  <div class="h-8 rounded bg-accent/20"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 装饰小卡片 -->
+            <div class="absolute -bottom-6 -left-6 w-32 h-24 rounded-xl bg-warm/15 border border-warm/20 flex items-center justify-center -rotate-3 shadow-lg">
+              <div class="text-center">
+                <div class="text-xs text-warm font-medium">Figma</div>
+                <div class="text-lg font-bold text-warm">组件库</div>
+              </div>
+            </div>
+            <div class="absolute -top-4 -right-4 w-28 h-20 rounded-xl bg-accent/10 border border-accent/15 flex items-center justify-center rotate-3 shadow-lg">
+              <div class="text-center">
+                <div class="text-xs text-accent font-medium">Design</div>
+                <div class="text-lg font-bold text-accent">System</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 向下滚动提示 -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-morandi-300 dark:text-darkbg-300 animate-bounce">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       关于我 ABOUT
+       ============================================================ -->
+  <section id="about" class="py-24 bg-white dark:bg-darkbg-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 标题 -->
+      <div class="max-w-3xl mb-16 reveal">
+        <div class="text-sm font-medium text-accent mb-3 tracking-wider uppercase">About</div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">关于我</h2>
+        <p class="text-morandi-500 dark:text-darkbg-200 text-lg leading-relaxed">
+          设计不是装饰，而是将复杂业务逻辑翻译成用户直觉的能力。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12">
+        <!-- 左侧：个人简介 -->
+        <div class="lg:col-span-7 space-y-8 reveal">
+          <div class="prose prose-lg max-w-none dark:prose-invert">
+            <p class="text-morandi-600 dark:text-darkbg-100 leading-relaxed">
+              我叫林叙，8 年 B 端 SaaS 产品设计经验。从初创团队到上市企业，我参与并主导了超过 60 个 SaaS 产品的设计工作，
+              涵盖后台管理系统、数据可视化平台、PLG 增长落地页和移动端 SaaS 应用。
+            </p>
+            <p class="text-morandi-600 dark:text-darkbg-100 leading-relaxed">
+              我的核心能力在于<strong class="text-morandi-800 dark:text-darkbg-50">将复杂的业务流程拆解为清晰的界面层级</strong>——
+              从信息架构到交互细节，从组件库搭建到设计规范输出，确保每一像素都服务于产品目标。
+            </p>
+          </div>
+
+          <!-- 设计理念 -->
+          <div class="bg-morandi-50 dark:bg-darkbg-600 rounded-2xl p-8 border border-morandi-100 dark:border-darkbg-500">
+            <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-accent"></span>
+              设计理念
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="space-y-1.5">
+                <div class="text-accent font-medium text-sm">克制即高效</div>
+                <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">去除一切非必要装饰，让界面回归信息传达的本质。每一个留白、每一条分隔线都有其存在理由。</p>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-accent font-medium text-sm">系统化思维</div>
+                <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">从组件到页面到产品，建立可复用的设计系统，保证一致性同时提升设计与开发协作效率。</p>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-accent font-medium text-sm">数据驱动设计</div>
+                <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">关键设计决策基于用户行为数据与 A/B 测试验证，而非主观审美偏好。</p>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-accent font-medium text-sm">增长导向</div>
+                <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">视觉设计服务于 PLG 增长目标——注册转化、激活率、留存，每个页面都有明确的指标关联。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：工具栈 & 经历 -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <!-- 设计工具栈 -->
+          <div>
+            <h3 class="font-semibold text-lg mb-5">设计工具栈</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500">
+                <div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M8.5 2C5.46 2 3 4.46 3 7.5c0 1.72.79 3.25 2 4.25V20c0 .55.45 1 1 1h2.5c.55 0 1-.45 1-1V7.5C9.5 4.46 11.96 2 15 2H8.5z"/><path d="M15.5 2C12.46 2 10 4.46 10 7.5S12.46 13 15.5 13c1.72 0 3.25-.79 4.25-2 .63.38 1.25 1 1.25 2v7c0 .55.45 1 1 1h2.5c.55 0 1-.45 1-1V7.5C21.5 4.46 18.54 2 15.5 2z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-medium">Figma</div>
+                  <div class="text-sm text-morandi-400 dark:text-darkbg-300">主力设计工具 · 组件库搭建 · 自动化布局</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500">
+                <div class="w-12 h-12 rounded-lg bg-warm/10 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-warm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-medium">Design System</div>
+                  <div class="text-sm text-morandi-400 dark:text-darkbg-300">设计令牌 · 组件规范 · 多端适配方案</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500">
+                <div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4v16a1 1 0 001 1h14a1 1 0 001-1V4"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-medium">增长视觉设计</div>
+                  <div class="text-sm text-morandi-400 dark:text-darkbg-300">PLG 落地页 · 转化优化 · A/B 测试</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500">
+                <div class="w-12 h-12 rounded-lg bg-warm/10 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-warm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-medium">数据可视化</div>
+                  <div class="text-sm text-morandi-400 dark:text-darkbg-300">仪表盘设计 · 图表系统 · 数据叙事</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SaaS 项目经验 -->
+          <div>
+            <h3 class="font-semibold text-lg mb-5">SaaS 项目经验</h3>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-xs font-mono text-accent mt-0.5 flex-shrink-0">2023—至今</span>
+                <div>
+                  <div class="font-medium">独立设计顾问</div>
+                  <div class="text-morandi-400 dark:text-darkbg-300">服务多家 B 轮以上 SaaS 企业，专注产品增长视觉与设计系统升级</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-xs font-mono text-accent mt-0.5 flex-shrink-0">2020—2023</span>
+                <div>
+                  <div class="font-medium">高级产品设计师 · 某企服 SaaS 平台</div>
+                  <div class="text-morandi-400 dark:text-darkbg-300">主导后台系统重构与数据仪表盘设计，建立完整设计组件库体系</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-xs font-mono text-accent mt-0.5 flex-shrink-0">2018—2020</span>
+                <div>
+                  <div class="font-medium">交互设计师 · 某数据智能公司</div>
+                  <div class="text-morandi-400 dark:text-darkbg-300">负责 BI 可视化产品交互设计，从 0 到 1 搭建产品视觉规范</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       作品集 PORTFOLIO
+       ============================================================ -->
+  <section id="portfolio" class="py-24 bg-morandi-50 dark:bg-darkbg-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 标题 -->
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl">
+          <div class="text-sm font-medium text-accent mb-3 tracking-wider uppercase">Portfolio</div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-3">SaaS 设计作品集</h2>
+          <p class="text-morandi-500 dark:text-darkbg-200 text-lg">
+            按类型筛选查看不同领域的设计实践
+          </p>
+        </div>
+      </div>
+
+      <!-- 分类筛选器 -->
+      <div id="portfolio-filter" class="flex flex-wrap gap-2 mb-10 reveal">
+        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-accent text-white" data-filter="all">全部</button>
+        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-white dark:bg-darkbg-700 text-morandi-600 dark:text-darkbg-100 border border-morandi-200 dark:border-darkbg-500 hover:border-accent transition-colors" data-filter="backend">后台系统</button>
+        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-white dark:bg-darkbg-700 text-morandi-600 dark:text-darkbg-100 border border-morandi-200 dark:border-darkbg-500 hover:border-accent transition-colors" data-filter="dataviz">数据可视化</button>
+        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-white dark:bg-darkbg-700 text-morandi-600 dark:text-darkbg-100 border border-morandi-200 dark:border-darkbg-500 hover:border-accent transition-colors" data-filter="growth">增长落地页</button>
+        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-white dark:bg-darkbg-700 text-morandi-600 dark:text-darkbg-100 border border-morandi-200 dark:border-darkbg-500 hover:border-accent transition-colors" data-filter="mobile">移动端 SaaS</button>
+      </div>
+
+      <!-- 作品网格 -->
+      <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 作品卡片由 JS 动态生成 -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       服务项目 SERVICES
+       ============================================================ -->
+  <section id="services" class="py-24 bg-white dark:bg-darkbg-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16 reveal">
+        <div class="text-sm font-medium text-accent mb-3 tracking-wider uppercase">Services</div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">服务项目</h2>
+        <p class="text-morandi-500 dark:text-darkbg-200 text-lg">从 0 到 1 的产品视觉搭建，或对现有系统的设计升级</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 服务卡片 1 -->
+        <div class="reveal p-7 rounded-2xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500 hover:border-accent/30 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6M4 4h16v16H4V4z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">SaaS 产品界面设计</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed mb-4">从需求分析到高保真原型，覆盖后台管理系统、CRM、ERP 等企业级 SaaS 全链路界面设计。</p>
+          <ul class="text-sm text-morandi-400 dark:text-darkbg-300 space-y-1.5">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>信息架构梳理</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>高保真视觉设计</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>交互流程定义</li>
+          </ul>
+        </div>
+
+        <!-- 服务卡片 2 -->
+        <div class="reveal p-7 rounded-2xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500 hover:border-accent/30 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-warm/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-warm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">数据仪表盘设计</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed mb-4">面向数据分析与运营场景，设计清晰可读的数据可视化界面与仪表盘系统。</p>
+          <ul class="text-sm text-morandi-400 dark:text-darkbg-300 space-y-1.5">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>图表系统设计</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>数据叙事逻辑</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>大屏可视化方案</li>
+          </ul>
+        </div>
+
+        <!-- 服务卡片 3 -->
+        <div class="reveal p-7 rounded-2xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500 hover:border-accent/30 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8v8m0 0l-8 8m8-8L5 21"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">PLG 增长落地页</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed mb-4">以转化为目标，设计驱动注册、激活、留存的增长型落地页与引导流程。</p>
+          <ul class="text-sm text-morandi-400 dark:text-darkbg-300 space-y-1.5">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>转化漏斗视觉</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>引导流程设计</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>A/B 测试方案</li>
+          </ul>
+        </div>
+
+        <!-- 服务卡片 4 -->
+        <div class="reveal p-7 rounded-2xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500 hover:border-accent/30 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-warm/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-warm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">移动端 SaaS 设计</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed mb-4">面向移动场景的 SaaS 应用设计，在有限屏幕内实现高效的企业级操作体验。</p>
+          <ul class="text-sm text-morandi-400 dark:text-darkbg-300 space-y-1.5">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>iOS / Android 适配</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>移动端组件库</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>手势交互设计</li>
+          </ul>
+        </div>
+
+        <!-- 服务卡片 5 -->
+        <div class="reveal p-7 rounded-2xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500 hover:border-accent/30 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.383-.477a6 6 0 01-4.763-4.763l-.477-2.383a2 2 0 10-3.898.778l.477 2.383a10 10 0 005.293 6.776l2.14.95a2 2 0 001.5-3.717z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">设计系统搭建</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed mb-4">从 0 到 1 构建团队级设计系统，包含设计令牌、组件库与设计开发协作规范。</p>
+          <ul class="text-sm text-morandi-400 dark:text-darkbg-300 space-y-1.5">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>设计令牌定义</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>组件库体系</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent"></span>协作规范文档</li>
+          </ul>
+        </div>
+
+        <!-- 服务卡片 6 -->
+        <div class="reveal p-7 rounded-2xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-100 dark:border-darkbg-500 hover:border-accent/30 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-warm/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-warm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">设计咨询服务</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed mb-4">为团队提供设计方向诊断、组件体系审计与增长视觉策略咨询。</p>
+          <ul class="text-sm text-morandi-400 dark:text-darkbg-300 space-y-1.5">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>设计诊断报告</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>增长策略建议</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-warm"></span>团队设计赋能</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       客户评价 TESTIMONIALS
+       ============================================================ -->
+  <section id="testimonials" class="py-24 bg-morandi-50 dark:bg-darkbg-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16 reveal">
+        <div class="text-sm font-medium text-accent mb-3 tracking-wider uppercase">Testimonials</div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">客户评价</h2>
+        <p class="text-morandi-500 dark:text-darkbg-200 text-lg">来自合作企业产品负责人与设计团队的真实反馈</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 评价卡片 1 -->
+        <div class="reveal p-7 rounded-2xl bg-white dark:bg-darkbg-700 border border-morandi-100 dark:border-darkbg-500 shadow-sm">
+          <div class="flex gap-1 mb-4 text-accent">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-morandi-600 dark:text-darkbg-100 leading-relaxed mb-6">
+            "林叙对 SaaS 后台系统的理解非常深入。他不是简单地把需求画出来，而是先帮我们梳理了信息架构，最后交付的设计大幅降低了用户的操作路径。"
+          </p>
+          <div class="flex items-center gap-3 pt-5 border-t border-morandi-100 dark:border-darkbg-500">
+            <div class="w-10 h-10 rounded-full bg-accent/15 flex items-center justify-center text-accent font-semibold">周</div>
+            <div>
+              <div class="font-medium text-sm">周明远</div>
+              <div class="text-xs text-morandi-400 dark:text-darkbg-300">产品总监 · 企服云平台</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 评价卡片 2 -->
+        <div class="reveal p-7 rounded-2xl bg-white dark:bg-darkbg-700 border border-morandi-100 dark:border-darkbg-500 shadow-sm">
+          <div class="flex gap-1 mb-4 text-accent">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-morandi-600 dark:text-darkbg-100 leading-relaxed mb-6">
+            "数据仪表盘项目交付质量超出预期。林叙对图表层级和数据可读性的把控非常专业，开发同学也说设计标注规范清晰，协作效率提升了很多。"
+          </p>
+          <div class="flex items-center gap-3 pt-5 border-t border-morandi-100 dark:border-darkbg-500">
+            <div class="w-10 h-10 rounded-full bg-warm/15 flex items-center justify-center text-warm font-semibold">李</div>
+            <div>
+              <div class="font-medium text-sm">李婉清</div>
+              <div class="text-xs text-morandi-400 dark:text-darkbg-300">设计负责人 · 数据智能公司</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 评价卡片 3 -->
+        <div class="reveal p-7 rounded-2xl bg-white dark:bg-darkbg-700 border border-morandi-100 dark:border-darkbg-500 shadow-sm">
+          <div class="flex gap-1 mb-4 text-accent">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-morandi-600 dark:text-darkbg-100 leading-relaxed mb-6">
+            "PLG 落地页改版后注册转化率提升了 42%。林叙设计的引导流程非常克制，不花哨但每一步都卡在关键决策点上，是真正懂增长的设计师。"
+          </p>
+          <div class="flex items-center gap-3 pt-5 border-t border-morandi-100 dark:border-darkbg-500">
+            <div class="w-10 h-10 rounded-full bg-accent/15 flex items-center justify-center text-accent font-semibold">陈</div>
+            <div>
+              <div class="font-medium text-sm">陈思航</div>
+              <div class="text-xs text-morandi-400 dark:text-darkbg-300">增长负责人 · 协同办公 SaaS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       博客 BLOG
+       ============================================================ -->
+  <section id="blog" class="py-24 bg-white dark:bg-darkbg-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl">
+          <div class="text-sm font-medium text-accent mb-3 tracking-wider uppercase">Blog</div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-3">设计思考</h2>
+          <p class="text-morandi-500 dark:text-darkbg-200 text-lg">关于 SaaS 设计实践与趋势的记录</p>
+        </div>
+        <a href="#" class="text-sm text-accent font-medium hover:text-accent-dark flex items-center gap-1">
+          查看全部
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- 博客卡片 1 -->
+        <article class="reveal group cursor-pointer" onclick="openBlogPost(0)">
+          <div class="aspect-[16/10] rounded-xl bg-gradient-to-br from-accent/15 to-accent/5 dark:from-accent/10 dark:to-transparent mb-4 flex items-center justify-center border border-morandi-100 dark:border-darkbg-500 overflow-hidden">
+            <div class="text-accent/40 text-sm font-mono">SaaS / Design System</div>
+          </div>
+          <div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-2 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-accent/10 text-accent">设计系统</span>
+            <span>·</span>
+            <span>2026.06.18</span>
+          </div>
+          <h3 class="font-semibold text-lg mb-2 group-hover:text-accent transition-colors">B 端设计系统从 0 到 1：令牌层到组件层的落地路径</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">分享如何从设计令牌定义开始，逐步搭建一套可复用、可维护的 SaaS 组件库体系……</p>
+        </article>
+
+        <!-- 博客卡片 2 -->
+        <article class="reveal group cursor-pointer" onclick="openBlogPost(1)">
+          <div class="aspect-[16/10] rounded-xl bg-gradient-to-br from-warm/15 to-warm/5 dark:from-warm/10 dark:to-transparent mb-4 flex items-center justify-center border border-morandi-100 dark:border-darkbg-500 overflow-hidden">
+            <div class="text-warm/40 text-sm font-mono">Data Visualization</div>
+          </div>
+          <div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-2 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-warm/10 text-warm">数据可视化</span>
+            <span>·</span>
+            <span>2026.05.22</span>
+          </div>
+          <h3 class="font-semibold text-lg mb-2 group-hover:text-accent transition-colors">数据仪表盘的视觉层级：让运营一眼看到关键指标</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">从信息密度、对比关系和色彩权重三个维度，拆解优秀数据仪表盘的视觉设计方法论……</p>
+        </article>
+
+        <!-- 博客卡片 3 -->
+        <article class="reveal group cursor-pointer" onclick="openBlogPost(2)">
+          <div class="aspect-[16/10] rounded-xl bg-gradient-to-br from-accent/15 to-accent/5 dark:from-accent/10 dark:to-transparent mb-4 flex items-center justify-center border border-morandi-100 dark:border-darkbg-500 overflow-hidden">
+            <div class="text-accent/40 text-sm font-mono">PLG / Growth</div>
+          </div>
+          <div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-2 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-accent/10 text-accent">增长设计</span>
+            <span>·</span>
+            <span>2026.04.10</span>
+          </div>
+          <h3 class="font-semibold text-lg mb-2 group-hover:text-accent transition-colors">PLG 落地页转化优化：少即是多的增长哲学</h3>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">分析 3 个真实 SaaS 落地页改版案例，看克制设计如何带来 30%+ 的注册转化提升……</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       咨询联系 CONTACT
+       ============================================================ -->
+  <section id="contact" class="py-24 bg-morandi-50 dark:bg-darkbg-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <!-- 左侧：介绍 -->
+        <div class="reveal">
+          <div class="text-sm font-medium text-accent mb-3 tracking-wider uppercase">Contact</div>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">预约设计咨询</h2>
+          <p class="text-morandi-500 dark:text-darkbg-200 text-lg leading-relaxed mb-8">
+            填写下方表单描述你的项目需求，我会在 24 小时内回复并安排 30 分钟的初步沟通。
+          </p>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <div class="text-sm text-morandi-400 dark:text-darkbg-300 mb-0.5">邮箱</div>
+                <div class="font-medium">hello@linxu.design</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-warm/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-warm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-sm text-morandi-400 dark:text-darkbg-300 mb-0.5">所在地</div>
+                <div class="font-medium">中国 · 深圳（支持远程协作）</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-sm text-morandi-400 dark:text-darkbg-300 mb-0.5">响应时间</div>
+                <div class="font-medium">工作日 24 小时内回复</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 合作流程 -->
+          <div class="mt-10 p-6 rounded-2xl bg-white dark:bg-darkbg-700 border border-morandi-100 dark:border-darkbg-500">
+            <h3 class="font-semibold mb-4 text-sm">合作流程</h3>
+            <div class="space-y-3 text-sm text-morandi-500 dark:text-darkbg-200">
+              <div class="flex gap-3"><span class="text-accent font-mono">01</span>提交需求表单，我会在 24 小时内回复</div>
+              <div class="flex gap-3"><span class="text-accent font-mono">02</span>30 分钟初步沟通，确认项目范围与目标</div>
+              <div class="flex gap-3"><span class="text-accent font-mono">03</span>提供设计方案与排期报价</div>
+              <div class="flex gap-3"><span class="text-accent font-mono">04</span>启动设计执行，按里程碑交付</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：表单 -->
+        <div class="reveal">
+          <form id="contact-form" class="bg-white dark:bg-darkbg-700 rounded-2xl border border-morandi-100 dark:border-darkbg-500 p-8 space-y-5">
+            <div>
+              <label class="block text-sm font-medium mb-2">姓名 <span class="text-accent">*</span></label>
+              <input type="text" name="name" required class="form-input w-full px-4 py-3 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-200 dark:border-darkbg-500 text-sm focus:outline-none transition-all" placeholder="你的姓名">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">公司 / 团队</label>
+              <input type="text" name="company" class="form-input w-full px-4 py-3 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-200 dark:border-darkbg-500 text-sm focus:outline-none transition-all" placeholder="公司名称">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">邮箱 <span class="text-accent">*</span></label>
+              <input type="email" name="email" required class="form-input w-full px-4 py-3 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-200 dark:border-darkbg-500 text-sm focus:outline-none transition-all" placeholder="your@email.com">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">项目类型</label>
+              <select name="project-type" class="form-input w-full px-4 py-3 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-200 dark:border-darkbg-500 text-sm focus:outline-none transition-all">
+                <option value="">请选择项目类型</option>
+                <option>SaaS 产品界面设计</option>
+                <option>数据仪表盘设计</option>
+                <option>PLG 增长落地页</option>
+                <option>移动端 SaaS 设计</option>
+                <option>设计系统搭建</option>
+                <option>设计咨询服务</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">项目描述 <span class="text-accent">*</span></label>
+              <textarea name="message" required rows="4" class="form-input w-full px-4 py-3 rounded-xl bg-morandi-50 dark:bg-darkbg-600 border border-morandi-200 dark:border-darkbg-500 text-sm focus:outline-none transition-all resize-none" placeholder="简要描述你的项目需求、目标用户和期望时间……"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-accent text-white font-medium rounded-xl hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
+              提交预约
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+            <p id="form-success" class="hidden text-center text-sm text-accent font-medium py-3">
+              ✓ 预约提交成功，我会在 24 小时内联系你
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       页脚 FOOTER
+       ============================================================ -->
+  <footer class="bg-white dark:bg-darkbg-700 border-t border-morandi-100 dark:border-darkbg-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-sm">林</div>
+          <span class="font-semibold">林叙</span>
+          <span class="text-sm text-morandi-400 dark:text-darkbg-300 ml-2">SaaS 产品视觉设计师</span>
+        </div>
+        <div class="flex items-center gap-6 text-sm text-morandi-400 dark:text-darkbg-300">
+          <a href="#about" class="hover:text-accent transition-colors">关于</a>
+          <a href="#portfolio" class="hover:text-accent transition-colors">作品</a>
+          <a href="#blog" class="hover:text-accent transition-colors">博客</a>
+          <a href="#contact" class="hover:text-accent transition-colors">联系</a>
+        </div>
+        <div class="text-xs text-morandi-300 dark:text-darkbg-400">
+          © 2026 林叙 · 保留所有权利
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       灯箱（作品高清预览）
+       ============================================================ -->
+  <div id="lightbox" class="lightbox fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <button id="lightbox-close" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button id="lightbox-prev" class="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button id="lightbox-next" class="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="lightbox-image max-w-5xl w-full max-h-[85vh] rounded-2xl overflow-hidden">
+      <div id="lightbox-content" class="bg-white dark:bg-darkbg-700 p-0"></div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       案例详情模态框
+       ============================================================ -->
+  <div id="case-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-darkbg-700 rounded-2xl max-w-4xl w-full my-8 overflow-hidden">
+      <div class="relative">
+        <button id="case-modal-close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 flex items-center justify-center text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div id="case-modal-header" class="h-56 sm:h-72"></div>
+      </div>
+      <div id="case-modal-body" class="p-8 space-y-6"></div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       博客文章模态框
+       ============================================================ -->
+  <div id="blog-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-darkbg-700 rounded-2xl max-w-3xl w-full my-8 overflow-hidden">
+      <button id="blog-modal-close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 flex items-center justify-center text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="blog-modal-body" class="p-8 sm:p-12 space-y-5"></div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       JavaScript 交互逻辑
+       ============================================================ -->
+  <script>
+    // ================================================================
+    // 1. 主题切换（暗色 / 浅色）
+    // ================================================================
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ================================================================
+    // 2. 移动端菜单
+    // ================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let mobileMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuOpen = !mobileMenuOpen;
+      if (mobileMenuOpen) {
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+        mobileMenu.style.opacity = '1';
+      } else {
+        mobileMenu.style.maxHeight = '0';
+        mobileMenu.style.opacity = '0';
+      }
+    });
+
+    // 点击移动端菜单项后关闭
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuOpen = false;
+        mobileMenu.style.maxHeight = '0';
+        mobileMenu.style.opacity = '0';
+      });
+    });
+
+    // ================================================================
+    // 3. 导航栏滚动效果 + 当前区域高亮
+    // ================================================================
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('[data-nav]');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+      // 导航栏阴影
+      if (window.scrollY > 10) {
+        navbar.classList.add('shadow-sm');
+      } else {
+        navbar.classList.remove('shadow-sm');
+      }
+
+      // 当前区域高亮
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-nav') === current);
+      });
+    });
+
+    // ================================================================
+    // 4. 作品集数据 + 筛选 + 卡片渲染
+    // ================================================================
+    const portfolioData = [
+      {
+        id: 0,
+        title: '企服云管理后台',
+        category: 'backend',
+        categoryLabel: '后台系统',
+        desc: '面向中大型企业的综合管理后台系统重构',
+        client: '某企服 SaaS 平台',
+        year: '2025',
+        role: '主导设计 / 设计系统搭建',
+        tags: ['信息架构重构', '组件库', '权限体系'],
+        gradient: 'from-accent/20 to-accent/5',
+        detail: '将原有 200+ 页面的后台系统进行全面重构，重新梳理信息架构与导航逻辑，建立完整的设计组件库体系。重构后用户完成任务的平均路径缩短 35%，操作效率显著提升。'
+      },
+      {
+        id: 1,
+        title: '运营数据仪表盘',
+        category: 'dataviz',
+        categoryLabel: '数据可视化',
+        desc: '面向运营团队的多维度数据分析仪表盘',
+        client: '某数据智能公司',
+        year: '2025',
+        role: '视觉设计 / 交互定义',
+        tags: ['图表系统', '数据叙事', '实时更新'],
+        gradient: 'from-warm/20 to-warm/5',
+        detail: '设计一套覆盖 12 个核心业务指标的数据仪表盘，建立统一的图表视觉语言和交互规范。通过层级化的信息呈现，让运营人员能够 3 秒内定位异常数据。'
+      },
+      {
+        id: 2,
+        title: 'SaaS 注册落地页改版',
+        category: 'growth',
+        categoryLabel: '增长落地页',
+        desc: '面向海外市场的 PLG 注册转化落地页',
+        client: '某协同办公 SaaS',
+        year: '2025',
+        role: '增长视觉设计 / A/B 测试',
+        tags: ['转化优化', 'A/B 测试', '引导流程'],
+        gradient: 'from-accent/20 to-accent/5',
+        detail: '通过 3 轮 A/B 测试迭代，将注册落地页的核心转化率提升 42%。关键策略：简化首屏信息层级、优化价值主张呈现方式、减少注册流程中的摩擦点。'
+      },
+      {
+        id: 3,
+        title: '移动端 CRM 应用',
+        category: 'mobile',
+        categoryLabel: '移动端 SaaS',
+        desc: '面向销售团队的移动端客户管理工具',
+        client: '某销售 SaaS 平台',
+        year: '2024',
+        role: '主导设计 / 交互规范',
+        tags: ['iOS / Android', '手势交互', '离线模式'],
+        gradient: 'from-warm/20 to-warm/5',
+        detail: '设计面向销售外勤场景的移动端 CRM，在有限屏幕内整合客户跟进、合同审批和数据查看功能。针对移动场景优化手势交互，支持离线操作。'
+      },
+      {
+        id: 4,
+        title: '财务审批系统',
+        category: 'backend',
+        categoryLabel: '后台系统',
+        desc: '企业财务审批流程管理后台',
+        client: '某财税 SaaS 公司',
+        year: '2024',
+        role: '产品设计 / 视觉规范',
+        tags: ['审批流', '表单设计', '状态管理'],
+        gradient: 'from-accent/20 to-accent/5',
+        detail: '设计一套覆盖报销、付款、预算审批的完整流程管理系统。核心挑战是在保证合规性的前提下，简化复杂的多级审批操作，降低用户学习成本。'
+      },
+      {
+        id: 5,
+        title: 'BI 数据大屏',
+        category: 'dataviz',
+        categoryLabel: '数据可视化',
+        desc: '面向管理层的实时业务数据大屏',
+        client: '某零售科技公司',
+        year: '2024',
+        role: '视觉设计 / 交互定义',
+        tags: ['大屏可视化', '实时数据', '数据叙事'],
+        gradient: 'from-warm/20 to-warm/5',
+        detail: '为管理层设计一块 4K 实时业务数据大屏，整合销售、库存、用户增长等核心指标。通过模块化的数据卡片和动效设计，让数据趋势一目了然。'
+      },
+      {
+        id: 6,
+        title: '产品定价页优化',
+        category: 'growth',
+        categoryLabel: '增长落地页',
+        desc: 'SaaS 定价页改版提升付费转化',
+        client: '某营销自动化 SaaS',
+        year: '2024',
+        role: '增长视觉设计',
+        tags: ['定价策略', '转化优化', '对比设计'],
+        gradient: 'from-accent/20 to-accent/5',
+        detail: '重新设计产品定价页面，通过更清晰的方案对比和 CTA 层级设计，将试用到付费的转化率提升 28%。关键优化：弱化免费方案、突出推荐方案、简化对比维度。'
+      },
+      {
+        id: 7,
+        title: '移动端数据报表',
+        category: 'mobile',
+        categoryLabel: '移动端 SaaS',
+        desc: '面向管理者的移动端数据查看应用',
+        client: '某 BI 平台',
+        year: '2023',
+        role: '移动端设计',
+        tags: ['移动端图表', '自适应', '推送通知'],
+        gradient: 'from-warm/20 to-warm/5',
+        detail: '将桌面端 BI 产品的核心报表能力适配到移动端，针对小屏幕优化图表展示方式和交互逻辑，支持异常数据实时推送通知。'
+      },
+      {
+        id: 8,
+        title: '设计系统 2.0 升级',
+        category: 'backend',
+        categoryLabel: '后台系统',
+        desc: '企业级设计系统从 1.0 到 2.0 全面升级',
+        client: '某企业服务集团',
+        year: '2023',
+        role: '设计系统架构 / 规范输出',
+        tags: ['设计令牌', '组件库', '协作规范'],
+        gradient: 'from-accent/20 to-accent/5',
+        detail: '主导一套覆盖 Web + 移动端的企业级设计系统 2.0 升级，包含 300+ 组件、完整的设计令牌体系和设计开发协作规范，使设计交付效率提升 50%。'
+      }
+    ];
+
+    const portfolioGrid = document.getElementById('portfolio-grid');
+
+    function renderPortfolio(filter = 'all') {
+      const filtered = filter === 'all' ? portfolioData : portfolioData.filter(p => p.category === filter);
+      portfolioGrid.innerHTML = filtered.map(item => `
+        <div class="portfolio-card group cursor-pointer bg-white dark:bg-darkbg-700 rounded-2xl border border-morandi-100 dark:border-darkbg-500 overflow-hidden shadow-sm hover:shadow-lg"
+             onclick="openCaseDetail(${item.id})">
+          <div class="portfolio-preview aspect-[4/3] bg-gradient-to-br ${item.gradient} dark:from-accent/10 dark:to-transparent flex items-center justify-center relative overflow-hidden">
+            <div class="text-center">
+              <div class="text-morandi-300 dark:text-darkbg-300 text-xs font-mono mb-1">${item.categoryLabel}</div>
+              <div class="text-morandi-400 dark:text-darkbg-200 text-sm font-medium px-6">${item.title}</div>
+            </div>
+            <!-- 放大预览按钮 -->
+            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/60 dark:bg-darkbg-700/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <svg class="w-4 h-4 text-morandi-500 dark:text-darkbg-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs px-2 py-0.5 rounded bg-accent/10 text-accent font-medium">${item.categoryLabel}</span>
+              <span class="text-xs text-morandi-400 dark:text-darkbg-300">${item.year}</span>
+            </div>
+            <h3 class="font-semibold mb-1 group-hover:text-accent transition-colors">${item.title}</h3>
+            <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">${item.desc}</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${item.tags.map(tag => `<span class="text-xs px-2 py-0.5 rounded bg-morandi-100 dark:bg-darkbg-600 text-morandi-400 dark:text-darkbg-300">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderPortfolio();
+
+    // 筛选器交互
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-accent', 'text-white');
+          b.classList.add('bg-white', 'dark:bg-darkbg-700', 'text-morandi-600', 'dark:text-darkbg-100', 'border', 'border-morandi-200', 'dark:border-darkbg-500');
+        });
+        btn.classList.add('bg-accent', 'text-white');
+        btn.classList.remove('bg-white', 'dark:bg-darkbg-700', 'text-morandi-600', 'dark:text-darkbg-100', 'border', 'border-morandi-200', 'dark:border-darkbg-500');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // ================================================================
+    // 5. 案例详情模态框
+    // ================================================================
+    const caseModal = document.getElementById('case-modal');
+    const caseModalHeader = document.getElementById('case-modal-header');
+    const caseModalBody = document.getElementById('case-modal-body');
+
+    function openCaseDetail(id) {
+      const item = portfolioData[id];
+      caseModalHeader.className = `h-56 sm:h-72 bg-gradient-to-br ${item.gradient} dark:from-accent/10 dark:to-transparent flex items-center justify-center`;
+      caseModalHeader.innerHTML = `<div class="text-center"><div class="text-white/60 dark:text-darkbg-200/60 text-sm font-mono mb-2">${item.categoryLabel}</div><div class="text-white dark:text-darkbg-50 text-2xl font-bold">${item.title}</div></div>`;
+      caseModalBody.innerHTML = `
+        <div class="grid sm:grid-cols-3 gap-4 pb-5 border-b border-morandi-100 dark:border-darkbg-500">
+          <div><div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-1">客户</div><div class="font-medium text-sm">${item.client}</div></div>
+          <div><div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-1">年份</div><div class="font-medium text-sm">${item.year}</div></div>
+          <div><div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-1">角色</div><div class="font-medium text-sm">${item.role}</div></div>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-2">项目概述</h4>
+          <p class="text-sm text-morandi-500 dark:text-darkbg-200 leading-relaxed">${item.detail}</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-2">设计标签</h4>
+          <div class="flex flex-wrap gap-2">
+            ${item.tags.map(tag => `<span class="text-xs px-2.5 py-1 rounded-lg bg-morandi-100 dark:bg-darkbg-600 text-morandi-500 dark:text-darkbg-200">${tag}</span>`).join('')}
+          </div>
+        </div>
+      `;
+      caseModal.classList.remove('hidden');
+      caseModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('case-modal-close').addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (e) => { if (e.target === caseModal) closeCaseModal(); });
+
+    function closeCaseModal() {
+      caseModal.classList.add('hidden');
+      caseModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // ================================================================
+    // 6. 灯箱（作品高清预览）
+    // ================================================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxContent = document.getElementById('lightbox-content');
+    let currentLightboxIndex = 0;
+
+    // 点击作品卡片图片区域放大预览
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.portfolio-card');
+      if (card && e.target.closest('.portfolio-preview') && !e.target.closest('button')) {
+        // 获取点击的作品 ID
+        const onclickAttr = card.getAttribute('onclick');
+        const idMatch = onclickAttr && onclickAttr.match(/\d+/);
+        if (idMatch) {
+          openLightbox(parseInt(idMatch[0]));
+        }
+      }
+    });
+
+    function openLightbox(id) {
+      currentLightboxIndex = portfolioData.findIndex(p => p.id === id);
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex', 'active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+      const item = portfolioData[currentLightboxIndex];
+      lightboxContent.innerHTML = `
+        <div class="aspect-[16/10] bg-gradient-to-br ${item.gradient} dark:from-accent/10 dark:to-transparent flex items-center justify-center">
+          <div class="text-center px-8">
+            <div class="text-morandi-400 dark:text-darkbg-300 text-sm font-mono mb-3">${item.categoryLabel}</div>
+            <div class="text-morandi-700 dark:text-darkbg-50 text-3xl font-bold mb-3">${item.title}</div>
+            <div class="text-morandi-500 dark:text-darkbg-200 text-sm">${item.desc}</div>
+            <div class="flex flex-wrap gap-2 justify-center mt-4">
+              ${item.tags.map(tag => `<span class="text-xs px-2.5 py-1 rounded-lg bg-white/50 dark:bg-darkbg-600/50 text-morandi-500 dark:text-darkbg-200">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex - 1 + portfolioData.length) % portfolioData.length;
+      updateLightbox();
+    });
+    document.getElementById('lightbox-next').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex + 1) % portfolioData.length;
+      updateLightbox();
+    });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex', 'active');
+      document.body.style.overflow = '';
+    }
+
+    // ESC 键关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeCaseModal();
+        closeBlogModal();
+      }
+    });
+
+    // ================================================================
+    // 7. 博客文章模态框
+    // ================================================================
+    const blogPosts = [
+      {
+        title: 'B 端设计系统从 0 到 1：令牌层到组件层的落地路径',
+        tag: '设计系统',
+        date: '2026.06.18',
+        readTime: '8 分钟',
+        content: `
+          <p>在企业级 SaaS 产品中，设计系统不是可选项，而是基础设施。一套好的设计系统能让 20 人的设计团队像 5 人一样高效协作，让 50 人的前端团队保持一致的实现质量。</p>
+          <h3>从设计令牌开始</h3>
+          <p>设计令牌（Design Tokens）是整个系统的原子层。我们通常从三个维度定义令牌：</p>
+          <ul>
+            <li><strong>基础令牌</strong>：颜色、字体、间距、圆角、阴影等原子值</li>
+            <li><strong>语义令牌</strong>：基于基础令牌的语义化封装，如 text-primary、bg-surface</li>
+            <li><strong>组件令牌</strong>：绑定到特定组件的令牌，如 button-primary-bg</li>
+          </ul>
+          <p>三层令牌架构的好处是：当需要做暗色模式或品牌换肤时，只需要修改语义令牌层的映射关系，而不需要动到每一个组件。</p>
+          <h3>组件库的分层策略</h3>
+          <p>我们建议将组件库分为三层：原子组件（Button、Input、Icon）→ 分子组件（Form-item、Card、Table-cell）→ 组织组件（Filter-bar、Data-table、Form-section）。每一层只依赖比它更低的层，保证可组合性和可维护性。</p>
+        `
+      },
+      {
+        title: '数据仪表盘的视觉层级：让运营一眼看到关键指标',
+        tag: '数据可视化',
+        date: '2026.05.22',
+        readTime: '6 分钟',
+        content: `
+          <p>数据仪表盘设计的核心挑战不是"展示多少数据"，而是"让用户多快找到关键信息"。一个好的仪表盘，运营人员应该在 3 秒内识别出异常指标。</p>
+          <h3>信息密度的三档控制</h3>
+          <p>我们将仪表盘的信息呈现分为三个层级：</p>
+          <ul>
+            <li><strong>概览层</strong>：4-6 个核心指标卡片，使用大字号数字，配合环比/同比趋势</li>
+            <li><strong>分析层</strong>：2-3 个核心图表，展示关键维度的时间趋势或分布</li>
+            <li><strong>明细层</strong>：数据表格，支持筛选和排序，用于深入分析</li>
+          </ul>
+          <h3>色彩权重的运用</h3>
+          <p>在数据可视化中，色彩不仅是装饰，更是信息编码。我们遵循一个原则：颜色越饱和 = 越需要关注。正常数据使用低饱和度色调，异常数据（超出阈值）才使用高饱和度警告色。这样当用户扫视仪表盘时，异常数据会自然跳入视线。</p>
+        `
+      },
+      {
+        title: 'PLG 落地页转化优化：少即是多的增长哲学',
+        tag: '增长设计',
+        date: '2026.04.10',
+        readTime: '7 分钟',
+        content: `
+          <p>PLG（Product-Led Growth）模式下，落地页是用户接触产品的第一个触点。但很多 SaaS 落地页犯了一个错误：试图一次性传达所有价值，结果用户什么都没记住。</p>
+          <h3>三个真实案例</h3>
+          <p><strong>案例 1：注册页信息精简</strong>。一个协同办公 SaaS 的注册落地页原来有 7 个功能卖点区块，改版后精简为 3 个核心价值主张 + 1 个社会证明区。注册转化率提升 19%。</p>
+          <p><strong>案例 2：CTA 层级优化</strong>。一个数据分析 SaaS 的定价页原来有 3 个等权的 CTA 按钮，改版后突出"免费试用"按钮，弱化"联系销售"和"查看文档"。试用注册率提升 28%。</p>
+          <p><strong>案例 3：引导流程拆分</strong>。一个项目管理 SaaS 原来的注册流程需要填 8 个字段，拆分为 3 步后，完成率从 32% 提升到 51%。</p>
+          <h3>核心原则</h3>
+          <p>落地页设计遵循"一个页面一个目标"原则。每个页面只引导用户做一个决策——注册、试用或联系。所有设计元素都应该指向这个唯一目标，任何分散注意力的内容都应该被移除。</p>
+        `
+      }
+    ];
+
+    const blogModal = document.getElementById('blog-modal');
+    const blogModalBody = document.getElementById('blog-modal-body');
+
+    function openBlogPost(index) {
+      const post = blogPosts[index];
+      blogModalBody.innerHTML = `
+        <div class="text-xs text-morandi-400 dark:text-darkbg-300 mb-3 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-accent/10 text-accent">${post.tag}</span>
+          <span>${post.date}</span>
+          <span>·</span>
+          <span>${post.readTime}阅读</span>
+        </div>
+        <h2 class="text-2xl font-bold mb-4">${post.title}</h2>
+        <div class="prose prose-morandi dark:prose-invert max-w-none text-morandi-600 dark:text-darkbg-100 leading-relaxed space-y-4
+          [&_h3]:font-semibold [&_h3]:text-lg [&_h3]:mt-6 [&_h3]:mb-2
+          [&_ul]:space-y-1.5 [&_ul]:ml-4
+          [&_li]:text-sm
+          [&_strong]:text-morandi-800 dark:[&_strong]:text-darkbg-50">
+          ${post.content}
+        </div>
+      `;
+      blogModal.classList.remove('hidden');
+      blogModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBlogModal() {
+      blogModal.classList.add('hidden');
+      blogModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('blog-modal-close').addEventListener('click', closeBlogModal);
+    blogModal.addEventListener('click', (e) => { if (e.target === blogModal) closeBlogModal(); });
+
+    // ================================================================
+    // 8. 预约表单提交
+    // ================================================================
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // 模拟提交
+      const btn = contactForm.querySelector('button[type="submit"]');
+      btn.textContent = '提交中…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+        contactForm.reset();
+        setTimeout(() => {
+          btn.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = '提交预约';
+          formSuccess.classList.add('hidden');
+        }, 4000);
+      }, 800);
+    });
+
+    // ================================================================
+    // 9. 滚动渐入动画（IntersectionObserver）
+    // ================================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  </script>
+</body>
+</html>
